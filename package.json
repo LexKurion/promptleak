@@ -1,6 +1,6 @@
 {
   "name": "@lexkurion/promptleak",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local scanner for secrets and sensitive data in AI prompts and agent transcripts",
   "type": "module",
   "license": "MIT",

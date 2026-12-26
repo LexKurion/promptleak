@@ -1,5 +1,5 @@
 name: "PromptLeak Secret & PII Scanner"
-description: "Scan prompts, logs, configs, and transcripts for leaked credentials, PII, and secret references without echoing matched values."
+description: "Scan prompts, logs, configs, and transcripts for leaked credentials and PII without echoing matched values."
 author: "LexKurion"
 branding:
   icon: "shield"
