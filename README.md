@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/LexKurion/promptleak/actions/workflows/ci.yml"><img src="https://github.com/LexKurion/promptleak/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@lexkurion/promptleak"><img src="https://img.shields.io/npm/v/@lexkurion/promptleak?style=flat-square&color=0ea5e9" alt="npm" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Node-%3E%3D22.18-1d4ed8?style=flat-square&logo=node.js&logoColor=white" alt="Node >=22.18" />
   <img src="https://img.shields.io/badge/Dependencies-0%20runtime-0f172a?style=flat-square" alt="Zero Dependencies" />
@@ -15,6 +16,13 @@
 </p>
 
 ---
+
+
+### Run instantly with `npx`
+
+```bash
+npx -y @lexkurion/promptleak .
+```
 
 Finds likely credentials, personal identifiers, secret environment assignments/references, and source-code fragments in prompts, logs, and MCP transcripts. Scans stdin, files, and recursively traversed directories. Matched text is never included in findings.
 
