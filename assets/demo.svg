@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="PromptLeak terminal demo">
+  <style>
+    .bg { fill: #0f172a; }
+    .bar { fill: #1e293b; }
+    .txt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; fill: #e2e8f0; }
+    .muted { fill: #94a3b8; }
+    .green { fill: #34d399; }
+    .amber { fill: #fbbf24; }
+    .red { fill: #f87171; }
+    .fade1 { animation: f 6s 0.5s infinite; opacity: 0; }
+    .fade2 { animation: f 6s 1.3s infinite; opacity: 0; }
+    .fade3 { animation: f 6s 2.2s infinite; opacity: 0; }
+    @keyframes f { 0%, 8% { opacity: 0; } 20%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  </style>
+  <rect class="bg" width="820" height="300" rx="14" stroke="#334155" stroke-width="1.5"/>
+  <rect class="bar" width="820" height="38" rx="14"/>
+  <rect class="bar" y="24" width="820" height="14"/>
+  <circle cx="22" cy="19" r="5.5" fill="#f87171"/>
+  <circle cx="40" cy="19" r="5.5" fill="#fbbf24"/>
+  <circle cx="58" cy="19" r="5.5" fill="#34d399"/>
+  <text x="410" y="24" text-anchor="middle" class="txt muted">promptleak — redacted secret &amp; PII scanner</text>
+
+  <text x="24" y="72" class="txt green">$</text>
+  <text x="40" y="72" class="txt">npx -y @lexkurion/promptleak ./prompts</text>
+  <g class="fade1">
+    <text x="24" y="114" class="txt red">HIGH</text>
+    <text x="86" y="114" class="txt">prompts/support.md:14:18  [api-key] (value redacted)</text>
+    <text x="24" y="144" class="txt red">HIGH</text>
+    <text x="86" y="144" class="txt">prompts/debug.log:42:1    [aws-access-key] (value redacted)</text>
+  </g>
+  <g class="fade2">
+    <text x="24" y="174" class="txt amber">MED </text>
+    <text x="86" y="174" class="txt">prompts/ticket.txt:9:12   [email] (value redacted)</text>
+  </g>
+  <g class="fade3">
+    <line x1="24" y1="214" x2="796" y2="214" stroke="#334155"/>
+    <text x="24" y="244" class="txt green">✔ Scanned 24 files · 3 redacted findings · 0 secret values echoed</text>
+    <text x="24" y="272" class="txt muted">Browser version: lexkurion.com/prompt-leak-scanner.html · VS Code: LexKurion AI Guard</text>
+  </g>
+</svg>

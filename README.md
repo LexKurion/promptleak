@@ -17,6 +17,11 @@
 
 ---
 
+<p align="center">
+  <img src="./assets/demo.svg" width="820" alt="PromptLeak secret scanner demo" />
+</p>
+
+> Try zero-server in your browser: **[Prompt Leak Scanner](https://www.lexkurion.com/prompt-leak-scanner.html)** · **[.env Redactor & Diff](https://www.lexkurion.com/env-redactor-diff.html)** · Live inside VS Code & Cursor: **[LexKurion AI Guard](https://marketplace.visualstudio.com/items?itemName=lexkurion.lexkurion-ai-guard)**
 
 ### Run instantly with `npx`
 
