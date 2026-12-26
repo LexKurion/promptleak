@@ -1,0 +1,36 @@
+name: "PromptLeak Secret Scanner"
+description: "Scan prompts, logs, configs, and transcripts for leaked credentials, PII, and secret references without echoing matched values."
+branding:
+  icon: "shield"
+  color: "purple"
+
+inputs:
+  paths:
+    description: "Space-separated paths or directories to scan"
+    required: false
+    default: "."
+  policy:
+    description: "Optional path to a JSON policy file"
+    required: false
+    default: ""
+  format:
+    description: "Output format: text or json"
+    required: false
+    default: "text"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run promptleak scan
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_POLICY: ${{ inputs.policy }}
+        INPUT_FORMAT: ${{ inputs.format }}
+      run: |
+        ARGS=()
+        if [ -n "$INPUT_POLICY" ]; then ARGS+=(--policy "$INPUT_POLICY"); fi
+        if [ "$INPUT_FORMAT" = "json" ]; then ARGS+=(--json); fi
+        read -r -a TARGETS <<< "$INPUT_PATHS"
+        node "$ACTION_PATH/bin/promptleak.ts" "${ARGS[@]}" "${TARGETS[@]}"
