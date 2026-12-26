@@ -1,5 +1,6 @@
-name: "PromptLeak Secret Scanner"
+name: "PromptLeak Secret & PII Scanner"
 description: "Scan prompts, logs, configs, and transcripts for leaked credentials, PII, and secret references without echoing matched values."
+author: "LexKurion"
 branding:
   icon: "shield"
   color: "purple"
@@ -21,6 +22,9 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "24"
     - name: Run promptleak scan
       shell: bash
       env:
