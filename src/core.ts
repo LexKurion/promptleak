@@ -47,6 +47,8 @@ export function assert(condition: unknown, message = "Assertion failed"): assert
   if (!condition) throw new Error(message);
 }
 
+const booleanFlags = new Set(["json", "help"]);
+
 export function parseFlags(args: string[]): { positional: string[]; flags: Map<string, string | true> } {
   const positional: string[] = [];
   const flags = new Map<string, string | true>();
@@ -58,7 +60,7 @@ export function parseFlags(args: string[]): { positional: string[]; flags: Map<s
     }
     const [name, inline] = arg.slice(2).split("=", 2);
     if (inline !== undefined) flags.set(name!, inline);
-    else if (args[i + 1] && !args[i + 1]!.startsWith("--")) flags.set(name!, args[++i]!);
+    else if (!booleanFlags.has(name!) && args[i + 1] && !args[i + 1]!.startsWith("--")) flags.set(name!, args[++i]!);
     else flags.set(name!, true);
   }
   return { positional, flags };

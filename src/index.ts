@@ -15,16 +15,18 @@ export interface Finding {
 export interface ScanResult { scannedFiles: number; findings: Finding[] }
 
 const defaults: Array<{ category: string; pattern: RegExp; severity: Severity }> = [
-  { category: "private-key", pattern: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g, severity: "high" },
+  { category: "private-key", pattern: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/g, severity: "high" },
   { category: "aws-access-key", pattern: /\bAKIA[0-9A-Z]{16}\b/g, severity: "high" },
   { category: "github-token", pattern: /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,})\b/g, severity: "high" },
   { category: "api-key", pattern: /\b(?:sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,})\b/g, severity: "high" },
-  { category: "email", pattern: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, severity: "medium" },
+  { category: "email", pattern: /\b[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,253}\.[A-Z]{2,}\b/gi, severity: "medium" },
   { category: "phone-number", pattern: /\b(?:\+?1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s][2-9]\d{2}[-.\s]\d{4}\b/g, severity: "medium" },
   { category: "us-ssn", pattern: /\b\d{3}-\d{2}-\d{4}\b/g, severity: "high" },
-  { category: "environment-secret", pattern: /^\s*(?:export\s+)?[A-Z0-9_]*(?:API[_-]?KEY|SECRET(?:[_-]?(?:ACCESS[_-]?)?KEY)?|TOKEN|PASSWORD|PRIVATE[_-]?KEY|DATABASE_URL)\s*[:=]\s*(?:"(?!your_|changeme|example|<)[^"\n]{6,}"|'(?!your_|changeme|example|<)[^'\n]{6,}'|(?!your_|changeme|example|<)[^\s"'#`]{6,})/gim, severity: "high" },
+  { category: "environment-secret", pattern: /^[ \t]*(?:export[ \t]+)?[A-Z0-9_]*(?:API[_-]?KEY|SECRET(?:[_-]?(?:ACCESS[_-]?)?KEY)?|TOKEN|PASSWORD|PRIVATE[_-]?KEY|DATABASE_URL)\s*[:=]\s*(?:"(?!your_|changeme|example|<|\$\{?[A-Za-z_])[^"\n]{6,}"|'(?!your_|changeme|example|<|\$\{?[A-Za-z_])[^'\n]{6,}'|(?!your_|changeme|example|<|\$\{?[A-Za-z_])[^\s"'#`]{6,})/gim, severity: "high" },
+  // Quoted keys (JSON and similar); only quoted values, so numeric settings stay clean.
+  { category: "environment-secret", pattern: /["'][A-Z0-9_]*(?:API[_-]?KEY|SECRET(?:[_-]?(?:ACCESS[_-]?)?KEY)?|TOKEN|PASSWORD|PRIVATE[_-]?KEY|DATABASE_URL)["'][ \t]*:[ \t]*(?:"(?!your_|changeme|example|<|\$\{?[A-Za-z_])[^"\n]{6,}"|'(?!your_|changeme|example|<|\$\{?[A-Za-z_])[^'\n]{6,}')/gi, severity: "high" },
   { category: "sensitive-environment-reference", pattern: /\bprocess\.env\.(?:[A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL)[A-Z0-9_]*)\b/g, severity: "medium" },
-  { category: "source-code", pattern: /(?:^|\n)\s*(?:function\s+\w+\s*\(|(?:const|let|var)\s+\w+\s*=\s*(?:async\s*)?\([^)]*\)\s*=>|import\s+.+\s+from\s+['"]|SELECT\s+.+\s+FROM\s+\w+)/g, severity: "low" }
+  { category: "source-code", pattern: /^[ \t]*(?:function\s+\w+\s*\(|(?:const|let|var)\s+\w+\s*=\s*(?:async\s*)?\([^)]*\)\s*=>|import\s+.+\s+from\s+['"]|SELECT\s+.+\s+FROM\s+\w+)/gm, severity: "low" }
 ];
 
 function lineAndColumn(text: string, offset: number): { line: number; column: number } {
